@@ -1,0 +1,8 @@
+[build]
+target = "thumbv7em-none-eabihf"
+
+[target.thumbv7em-none-eabihf]
+# `cargo run --release` converts the ELF to UF2 and copies it to the BARAM-NU40 drive if it is mounted.
+runner = "python3 tools/uf2.py"
+# --nmagic keeps lld from page-aligning the ELF headers into a loadable segment below the app.
+rustflags = ["-C", "link-arg=--nmagic", "-C", "link-arg=-Tlink.x"]
